@@ -8,7 +8,7 @@
   <a href="https://sachithwasala.me">
     <img src="https://img.shields.io/static/v1?message=Portfolio&logo=googlechrome&label=&color=0e75b6&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="portfolio logo" />
   </a>
-  <a href="https://linkedin.com/in/sachith-nimendra-018828258">
+  <a href="https://www.linkedin.com/in/sachith-wasala">
     <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="linkedin logo" />
   </a>
   <a href="https://stackoverflow.com/users/23062064/sachith-nimendra">
