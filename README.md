@@ -45,6 +45,11 @@ I build scalable applications with <b>Java, Spring Boot, React, Next.js, TypeScr
 Right now I'm especially interested in scalable software solutions and <b>AI/ML-powered applications</b> — computer vision, LLMs and RAG.
 </p>
 
+<p align="left">
+💼 <b>Currently:</b> Associate Software Engineer at <b>Parallax Technologies</b><br/>
+🌐 <b>Portfolio:</b> <a href="https://sachithwasala.me">sachithwasala.me</a>
+</p>
+
 ###
 
 <h3 align="left">My GitHub Stats</h3>
