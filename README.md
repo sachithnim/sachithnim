@@ -40,7 +40,7 @@
 ###
 
 <p align="left">
-I'm a Software Engineering graduate from <b>SLIIT</b> with <b>2+ years</b> of professional experience in full-stack software development, based in Sri Lanka.
+I'm a Software Engineering graduate from <b>SLIIT</b> with <b>3+ years</b> of professional experience in full-stack software development, based in Sri Lanka.
 I build scalable applications with <b>Java, Spring Boot, React, Next.js, TypeScript, Laravel</b> and RESTful APIs, and I'm experienced in Agile development, database integration, testing, automation and production deployment.
 Right now I'm especially interested in scalable software solutions and <b>AI/ML-powered applications</b> — computer vision, LLMs and RAG.
 </p>
