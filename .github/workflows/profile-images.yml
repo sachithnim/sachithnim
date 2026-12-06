@@ -1,5 +1,7 @@
-name: Generate contribution snake
+name: Update profile images
 
+# Builds the contribution snake and the GitHub stats cards, then publishes them to the
+# `output` branch, which the README loads them from. Runs daily and after every push.
 on:
   schedule:
     - cron: "0 0 * * *"
@@ -15,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - name: Generate snake SVGs
         uses: Platane/snk@v3
         with:
@@ -22,6 +26,12 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Generate stats cards
+        run: node .github/scripts/profile-stats.mjs
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v4
