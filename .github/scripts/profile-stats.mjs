@@ -1,6 +1,5 @@
-// Builds the GitHub stats cards for the profile README.
-// Runs in GitHub Actions (see .github/workflows/profile-images.yml) with the built-in GITHUB_TOKEN,
-// so it only reads public data. Writes light and dark SVGs to dist/.
+// Builds the cards for the profile README: activity stats and most used languages. Runs in GitHub Actions (see .github/workflows/profile-images.yml)
+// with the built-in GITHUB_TOKEN, so it only reads public data. Writes light and dark SVGs to dist/.
 import { mkdir, writeFile } from "node:fs/promises";
 
 const USER = process.env.GITHUB_USER;
@@ -94,6 +93,13 @@ const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, s
 const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const number = (n) => n.toLocaleString("en-US");
 
+// Rows fade in one after another when the card first shows; reduced-motion viewers see them straight away
+const FADE_CSS = `
+    .row { animation: fadeIn 0.5s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .row { animation: none; } }`;
+const delay = (index) => `style="animation-delay: ${(0.15 + index * 0.15).toFixed(2)}s"`;
+
 function card(theme, title, body, description) {
     const t = themes[theme];
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title desc">
@@ -106,7 +112,8 @@ function card(theme, title, body, description) {
     .value { font-size: 22px; font-weight: 600; fill: ${t.value}; }
     .unit { font-size: 12px; font-weight: 400; fill: ${t.text}; }
     .lang { font-size: 12px; fill: ${t.title}; }
-    .percent { font-size: 12px; fill: ${t.text}; }
+    .muted { font-size: 12px; fill: ${t.text}; }
+${FADE_CSS}
   </style>
   <rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${HEIGHT - 1}" rx="8" fill="${t.bg}" stroke="${t.border}" />
   <text x="24" y="36" class="title">${escape(title)}</text>
@@ -121,8 +128,10 @@ function statsBody() {
             const x = 24 + (index % 3) * 136;
             const y = 88 + Math.floor(index / 3) * 72;
             const unit = stat.unit ? `<tspan class="unit">&#160;${stat.unit}</tspan>` : "";
-            return `  <text x="${x}" y="${y}" class="value">${number(stat.value)}${unit}</text>
-  <text x="${x}" y="${y + 20}" class="label">${escape(stat.label)}</text>`;
+            return `  <g class="row" ${delay(index)}>
+    <text x="${x}" y="${y}" class="value">${number(stat.value)}${unit}</text>
+    <text x="${x}" y="${y + 20}" class="label">${escape(stat.label)}</text>
+  </g>`;
         })
         .join("\n");
 }
@@ -144,9 +153,11 @@ function languagesBody(t) {
         .map((lang, index) => {
             const x = 24 + (index % 2) * 200;
             const y = 104 + Math.floor(index / 2) * 34;
-            return `  <circle cx="${x + 5}" cy="${y - 4}" r="5" fill="${lang.color}" />
-  <text x="${x + 18}" y="${y}" class="lang">${escape(lang.name)}</text>
-  <text x="${x + 180}" y="${y}" class="percent" text-anchor="end">${lang.percent.toFixed(1)}%</text>`;
+            return `  <g class="row" ${delay(index)}>
+    <circle cx="${x + 5}" cy="${y - 4}" r="5" fill="${lang.color}" />
+    <text x="${x + 18}" y="${y}" class="lang">${escape(lang.name)}</text>
+    <text x="${x + 180}" y="${y}" class="muted" text-anchor="end">${lang.percent.toFixed(1)}%</text>
+  </g>`;
         })
         .join("\n");
     return `  <clipPath id="bar"><rect x="${barX}" y="${barY}" width="${barWidth}" height="10" rx="5" /></clipPath>
@@ -155,13 +166,14 @@ function languagesBody(t) {
 ${legend}`;
 }
 
-const statsDescription = stats.map((s) => `${s.label}: ${number(s.value)}${s.unit ? ` ${s.unit}` : ""}`).join(", ");
-const languagesDescription = languages.map((l) => `${l.name} ${l.percent.toFixed(1)}%`).join(", ");
+const descriptions = {
+    stats: stats.map((s) => `${s.label}: ${number(s.value)}${s.unit ? ` ${s.unit}` : ""}`).join(", "),
+    languages: languages.map((l) => `${l.name} ${l.percent.toFixed(1)}%`).join(", "),
+};
 
 await mkdir("dist", { recursive: true });
 for (const theme of Object.keys(themes)) {
-    await writeFile(`dist/stats-${theme}.svg`, card(theme, "GitHub activity · past year", statsBody, statsDescription));
-    await writeFile(`dist/languages-${theme}.svg`, card(theme, "Most used languages · public repos", languagesBody, languagesDescription));
+    await writeFile(`dist/stats-${theme}.svg`, card(theme, "GitHub activity · past year", statsBody, descriptions.stats));
+    await writeFile(`dist/languages-${theme}.svg`, card(theme, "Most used languages · public repos", languagesBody, descriptions.languages));
 }
-console.log(statsDescription);
-console.log(languagesDescription);
+for (const text of Object.values(descriptions)) console.log(text);
