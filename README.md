@@ -6,6 +6,7 @@
   <a href="https://sachithwasala.me"><img src="https://img.shields.io/static/v1?message=Portfolio&logo=googlechrome&label=&color=0e75b6&logoColor=white&style=for-the-badge" height="25" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/sachith-wasala"><img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&style=for-the-badge" height="25" alt="LinkedIn" /></a>
   <a href="mailto:sachith.nwasala@gmail.com"><img src="https://img.shields.io/static/v1?message=Email&logo=gmail&label=&color=D14836&logoColor=white&style=for-the-badge" height="25" alt="Email" /></a>
+  <a href="https://stackoverflow.com/users/23062064/sachith-nimendra"><img src="https://img.shields.io/static/v1?message=Stack%20Overflow&logo=stackoverflow&label=&color=FE7A16&logoColor=white&style=for-the-badge" height="25" alt="Stack Overflow" /></a>
   <a href="https://www.credly.com/users/sachith-wasala"><img src="https://img.shields.io/static/v1?message=Credly&logo=credly&label=&color=FF6B00&logoColor=white&style=for-the-badge" height="25" alt="Credly" /></a>
   <a href="https://www.skills.google/public_profiles/3c13bd92-24a1-4956-b146-161754d36c35"><img src="https://img.shields.io/static/v1?message=Google%20Skills&logo=googlecloud&label=&color=4285F4&logoColor=white&style=for-the-badge" height="25" alt="Google Skills" /></a>
 </div>
@@ -18,15 +19,6 @@ I'm a Software Engineering graduate from **SLIIT** with **3+ years** of professi
 - 🔬 **Research:** final-year research at SLIIT on an AI-driven prison management platform, where I built the mental health monitoring component
 - 🌱 **Learning:** Data Engineering and AI/ML: computer vision, LLMs and RAG
 - 📫 **Reach me:** [sachith.nwasala@gmail.com](mailto:sachith.nwasala@gmail.com) or [LinkedIn](https://www.linkedin.com/in/sachith-wasala)
-
-## Featured projects
-
-| Project | What it is | Built with |
-| --- | --- | --- |
-| [AI-Driven Integrated Prison Management System](https://github.com/sachithnim/AI-Driven-Integrated-Prison-Management-System-for-Sri-Lanka) | Final-year research: one microservices platform applying AI to overcrowding, rehabilitation, violence and mental health in Sri Lankan prisons | Spring Boot, FastAPI, PostgreSQL, Redis, Docker |
-| [Real-Time Auction Platform](https://github.com/sachithnim/Real-Time-Auction-Platform) | Live auctions where many bidders compete at once, with concurrency-safe bidding and real-time updates over WebSockets | Laravel, React, TypeScript, MySQL, Redis |
-| [Cloud-Native Food Ordering & Delivery](https://github.com/sachithnim/Microservice-Food-Ordering-App) | Team project: Node.js microservices for ordering, payments, delivery tracking and notifications, talking through RabbitMQ | Node.js, React, MongoDB, RabbitMQ, Docker, Kubernetes |
-| [EV Charging Station Booking System](https://github.com/sachithnim/EV-Charging-Station-Booking-System) | Team project: charging slot booking with a web portal for staff and an [Android app](https://github.com/sachithnim/EV-Charging-Station-Booking-System-Mobile) for EV owners | React, ASP.NET Core, MongoDB, Android (Java) |
 
 ## Tech stack
 
@@ -123,6 +115,10 @@ I'm a Software Engineering graduate from **SLIIT** with **3+ years** of professi
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sachithnim/sachithnim/output/github-contribution-grid-snake-dark.svg" />
     <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/github-contribution-grid-snake.svg" alt="Contribution graph being eaten by a snake" />
   </picture>
+</div>
+
+<div align="center">
+  <a href="https://buymeacoffee.com/sachithwasala"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="32" alt="Buy me a coffee" /></a>
 </div>
 
 <div align="center">
