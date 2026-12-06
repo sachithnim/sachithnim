@@ -18,6 +18,7 @@ I'm a Software Engineering graduate from **SLIIT** with **3+ years** of professi
 - 💼 **Currently:** Associate Software Engineer at **Parallax Technologies**, building RESTful APIs, real-time WebSocket features and background jobs with Laravel, NestJS and React
 - 🔬 **Research:** final-year research at SLIIT on an AI-driven prison management platform, where I built the mental health monitoring component
 - 🌱 **Learning:** Data Engineering and AI/ML: computer vision, LLMs and RAG
+- 🤝 **Open to:** Software Engineer and Full-Stack Engineer roles, including remote
 - 📫 **Reach me:** [sachith.nwasala@gmail.com](mailto:sachith.nwasala@gmail.com) or [LinkedIn](https://www.linkedin.com/in/sachith-wasala)
 
 ## Tech stack
@@ -102,11 +103,11 @@ I'm a Software Engineering graduate from **SLIIT** with **3+ years** of professi
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-dark.svg" />
-    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-light.svg" width="49%" alt="GitHub activity in the past year" />
+    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-light.svg" width="400" alt="GitHub activity in the past year" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sachithnim/sachithnim/output/languages-dark.svg" />
-    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/languages-light.svg" width="49%" alt="Most used languages in public repositories" />
+    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/languages-light.svg" width="400" alt="Most used languages in public repositories" />
   </picture>
 </div>
 
