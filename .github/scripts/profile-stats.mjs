@@ -13,39 +13,59 @@ const IGNORED_LANGUAGES = new Set([
 ]);
 const TOP_LANGUAGES = 6;
 
-const query = `query ($login: String!) {
+async function graphql(query, variables) {
+    const response = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-stats" },
+        body: JSON.stringify({ query, variables }),
+    });
+    const json = await response.json();
+    if (!response.ok || json.errors) throw new Error(`GitHub API error: ${JSON.stringify(json.errors ?? json)}`);
+    return json.data;
+}
+
+const { user } = await graphql(`query ($login: String!) {
   user(login: $login) {
+    createdAt
+    pullRequests { totalCount }
+    publicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100) {
-      totalCount
       nodes {
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
         }
       }
     }
-    contributionsCollection {
-      totalCommitContributions
-      totalPullRequestContributions
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
-    }
   }
-}`;
+}`, { login: USER });
 
-const response = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-stats" },
-    body: JSON.stringify({ query, variables: { login: USER } }),
-});
-const json = await response.json();
-if (!response.ok || json.errors) throw new Error(`GitHub API error: ${JSON.stringify(json.errors ?? json)}`);
-const user = json.data.user;
+// --- Activity, all time ---
+// GitHub returns contributions at most a year at a time, so ask for each calendar year since the account was made
+const joinedYear = new Date(user.createdAt).getUTCFullYear();
+const thisYear = new Date().getUTCFullYear();
+const years = [];
+for (let year = joinedYear; year <= thisYear; year++) years.push(year);
+const yearFields = years
+    .map((year) => `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${year}-12-31T23:59:59Z") {
+      totalCommitContributions
+      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+    }`)
+    .join("\n    ");
+const history = (await graphql(`query ($login: String!) { user(login: $login) { ${yearFields} } }`, { login: USER })).user;
 
-// --- Activity ---
-const contributions = user.contributionsCollection;
-const days = contributions.contributionCalendar.weeks.flatMap((week) => week.contributionDays);
+const today = new Date().toISOString().slice(0, 10);
+let totalContributions = 0;
+let commits = 0;
+const days = [];
+for (const year of years) {
+    const collection = history[`y${year}`];
+    totalContributions += collection.contributionCalendar.totalContributions;
+    commits += collection.totalCommitContributions;
+    for (const week of collection.contributionCalendar.weeks) {
+        for (const day of week.contributionDays) if (day.date <= today) days.push(day);
+    }
+}
+days.sort((a, b) => a.date.localeCompare(b.date));
 
 let longest = 0;
 let run = 0;
@@ -60,13 +80,14 @@ if (days[i]?.contributionCount === 0) i--;
 for (; i >= 0 && days[i].contributionCount > 0; i--) current++;
 
 const stats = [
-    { label: "Contributions", value: contributions.contributionCalendar.totalContributions },
+    { label: "Total contributions", value: totalContributions },
     { label: "Current streak", value: current, unit: current === 1 ? "day" : "days" },
     { label: "Longest streak", value: longest, unit: longest === 1 ? "day" : "days" },
-    { label: "Commits", value: contributions.totalCommitContributions },
-    { label: "Pull requests", value: contributions.totalPullRequestContributions },
-    { label: "Public repos", value: user.repositories.totalCount },
+    { label: "Public commits", value: commits },
+    { label: "Pull requests", value: user.pullRequests.totalCount },
+    { label: "Public repos", value: user.publicRepos.totalCount },
 ];
+const activityTitle = `GitHub activity · since ${joinedYear}`;
 
 // --- Languages ---
 const sizes = new Map();
@@ -173,7 +194,7 @@ const descriptions = {
 
 await mkdir("dist", { recursive: true });
 for (const theme of Object.keys(themes)) {
-    await writeFile(`dist/stats-${theme}.svg`, card(theme, "GitHub activity · past year", statsBody, descriptions.stats));
+    await writeFile(`dist/stats-${theme}.svg`, card(theme, activityTitle, statsBody, descriptions.stats));
     await writeFile(`dist/languages-${theme}.svg`, card(theme, "Most used languages · public repos", languagesBody, descriptions.languages));
 }
 for (const text of Object.values(descriptions)) console.log(text);
