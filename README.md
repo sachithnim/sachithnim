@@ -72,7 +72,7 @@ I'm a Software Engineering graduate from **SLIIT** with **3+ years** of professi
 <div align="center">
   <a href="https://github.com/sachithnim"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-dark.svg" />
-    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-light.svg" width="400" alt="GitHub activity in the past year" />
+    <img src="https://raw.githubusercontent.com/sachithnim/sachithnim/output/stats-light.svg" width="400" alt="GitHub activity since 2023" />
   </picture></a>
   <a href="https://github.com/sachithnim?tab=repositories"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sachithnim/sachithnim/output/languages-dark.svg" />
