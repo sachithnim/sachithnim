@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="210" viewBox="0 0 440 210" role="img" aria-labelledby="title desc">
+  <title id="title">Most used languages · public repos</title>
+  <desc id="desc">PHP 28.5%, JavaScript 28.2%, TypeScript 16.7%, Python 12.2%, Java 8.7%, Dart 5.8%</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .title { font-size: 15px; font-weight: 600; fill: #f0f6fc; }
+    .label { font-size: 12px; fill: #9198a1; }
+    .value { font-size: 22px; font-weight: 600; fill: #58a6ff; }
+    .unit { font-size: 12px; font-weight: 400; fill: #9198a1; }
+    .lang { font-size: 12px; fill: #f0f6fc; }
+    .muted { font-size: 12px; fill: #9198a1; }
+
+    .row { animation: fadeIn 0.5s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .row { animation: none; } }
+  </style>
+  <rect x="0.5" y="0.5" width="439" height="209" rx="8" fill="#0d1117" stroke="#30363d" />
+  <text x="24" y="36" class="title">Most used languages · public repos</text>
+  <clipPath id="bar"><rect x="24" y="58" width="392" height="10" rx="5" /></clipPath>
+  <rect x="24" y="58" width="392" height="10" rx="5" fill="#21262d" />
+  <g clip-path="url(#bar)"><rect x="24.00" y="58" width="111.55" height="10" fill="#4F5D95" /><rect x="135.55" y="58" width="110.44" height="10" fill="#f1e05a" /><rect x="245.99" y="58" width="65.36" height="10" fill="#3178c6" /><rect x="311.35" y="58" width="47.93" height="10" fill="#3572A5" /><rect x="359.28" y="58" width="34.12" height="10" fill="#b07219" /><rect x="393.40" y="58" width="22.60" height="10" fill="#00B4AB" /></g>
+  <g class="row" style="animation-delay: 0.15s">
+    <circle cx="29" cy="100" r="5" fill="#4F5D95" />
+    <text x="42" y="104" class="lang">PHP</text>
+    <text x="204" y="104" class="muted" text-anchor="end">28.5%</text>
+  </g>
+  <g class="row" style="animation-delay: 0.30s">
+    <circle cx="229" cy="100" r="5" fill="#f1e05a" />
+    <text x="242" y="104" class="lang">JavaScript</text>
+    <text x="404" y="104" class="muted" text-anchor="end">28.2%</text>
+  </g>
+  <g class="row" style="animation-delay: 0.45s">
+    <circle cx="29" cy="134" r="5" fill="#3178c6" />
+    <text x="42" y="138" class="lang">TypeScript</text>
+    <text x="204" y="138" class="muted" text-anchor="end">16.7%</text>
+  </g>
+  <g class="row" style="animation-delay: 0.60s">
+    <circle cx="229" cy="134" r="5" fill="#3572A5" />
+    <text x="242" y="138" class="lang">Python</text>
+    <text x="404" y="138" class="muted" text-anchor="end">12.2%</text>
+  </g>
+  <g class="row" style="animation-delay: 0.75s">
+    <circle cx="29" cy="168" r="5" fill="#b07219" />
+    <text x="42" y="172" class="lang">Java</text>
+    <text x="204" y="172" class="muted" text-anchor="end">8.7%</text>
+  </g>
+  <g class="row" style="animation-delay: 0.90s">
+    <circle cx="229" cy="168" r="5" fill="#00B4AB" />
+    <text x="242" y="172" class="lang">Dart</text>
+    <text x="404" y="172" class="muted" text-anchor="end">5.8%</text>
+  </g>
+</svg>
